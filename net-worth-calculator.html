@@ -1150,25 +1150,30 @@
                 );
             });
 
-                        // Explain the result
-            const note =
-                document.getElementById("netWorthChartNote");
+                      // Explain the result for screen readers
+const note =
+    document.getElementById("netWorthChartNote");
 
-            if (note) {
-                if (netWorth > 0) {
-                    note.textContent =
-                        "Your assets exceed your liabilities by " +
-                        formatMoney(netWorth) +
-                        ".";
-                } else if (netWorth < 0) {
-                    note.textContent =
-                        "Your liabilities exceed your assets by " +
-                        formatMoney(Math.abs(netWorth)) +
-                        ". Your estimated net worth is negative.";
-                } else {
-                    note.textContent =
-                        "Your assets and liabilities are equal, so your net worth is zero.";
-                }
+if (note) {
+    let explanation = "";
+
+    if (netWorth > 0) {
+        explanation =
+            " Your assets exceed your liabilities.";
+    } else if (netWorth < 0) {
+        explanation =
+            " Your liabilities exceed your assets.";
+    } else {
+        explanation =
+            " Your assets and liabilities are equal.";
+    }
+
+    note.textContent =
+        "Total assets: " + formatMoney(assets) +
+        ". Total liabilities: " + formatMoney(liabilities) +
+        ". Net worth: " + formatMoney(netWorth) +
+        "." + explanation;
+
             }
         }
     }
